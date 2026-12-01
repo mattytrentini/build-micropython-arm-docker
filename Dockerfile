@@ -1,14 +1,8 @@
 FROM debian:trixie-slim
 
-# --no-install-recommends skips libstdc++-arm-none-eabi-newlib (~2.1GB),
-# which is only needed to compile C++ code for the target.
-# libnewlib-arm-none-eabi is a "Recommends" of gcc-arm-none-eabi but is
-# required to link bare-metal binaries, so install it explicitly.
-# The apt lists are removed in the same RUN so they don't end up in a layer.
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
+    apt-get install -y \
     gcc-arm-none-eabi \
-    libnewlib-arm-none-eabi \
     build-essential \
     git \
     cmake \
